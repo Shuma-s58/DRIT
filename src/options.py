@@ -50,7 +50,7 @@ class TestOptions():
     self.parser = argparse.ArgumentParser()
 
     # data loader related
-    self.parser.add_argument('--dataroot', type=str, required=True, help='path of data')
+    self.parser.add_argument('--dataroot', type=str, required=False, help='path of data')
     self.parser.add_argument('--phase', type=str, default='test', help='phase for dataloading')
     self.parser.add_argument('--resize_size', type=int, default=256, help='resized image size for training')
     self.parser.add_argument('--crop_size', type=int, default=216, help='cropped image size for training')
@@ -67,7 +67,7 @@ class TestOptions():
     # model related
     self.parser.add_argument('--concat', type=int, default=1, help='concatenate attribute features for translation, set 0 for using feature-wise transform')
     self.parser.add_argument('--no_ms', action='store_true', help='disable mode seeking regularization')
-    self.parser.add_argument('--resume', type=str, required=True, help='specified the dir of saved models for resume the training')
+    self.parser.add_argument('--resume', type=str, required=False, help='specified the dir of saved models for resume the training')
     self.parser.add_argument('--gpu', type=int, default=0, help='gpu')
 
   def parse(self):
